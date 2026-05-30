@@ -34,19 +34,39 @@ Built with **ASP.NET Core Web API (.NET 10)**, **React 19 (Vite)**, and **SQL Se
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/[your-username]/SoftwareHouseMS.git
+git clone https://github.com/almonder01/SoftwareHouseMS.git
 cd SoftwareHouseMS
 ```
 
 ### 2. Set Up the Database
 
-Open SQL Server Management Studio and run the script:
+Make sure SQL Server is installed and running.
 
-```
-SWE310_Database.sql
+Update the connection string in `appsettings.json` if necessary.
+
+#### Option 1: Using Entity Framework Core Migrations
+
+Open the Package Manager Console and run:
+
+```powershell
+Update-Database
 ```
 
-This creates the `SoftwareHouseDB` database with all tables and seed data.
+This will automatically create the `SoftwareHouseDB` database and all required tables.
+
+#### Option 2: Using SQL Script
+
+Open SQL Server Management Studio and execute:
+
+```sql
+SHMS_Database.sql
+```
+
+This will create the `SoftwareHouseDB` database, all required tables, and insert the seed data.
+
+
+Recommended: Use SHMS_Database.sql as it includes both the database schema and seed data required for demonstration.
+
 
 ### 3. Configure the Backend
 
@@ -189,9 +209,3 @@ Client (1) ──── (N) Project (N) ──── (N) Developer
 
 ---
 
-## Course Information
-
-- **Course:** SWE310 – Programming Elective II (2): .NET
-- **Lecturer:** Teo Bee Guan
-- **Session:** 2026/04
-- **Student:** [Your Name] – [Your ID]
